@@ -11,7 +11,7 @@ from fastapi import FastAPI
 app = FastAPI(title="FOSS-2026-2 Demo API")
 
 # 외부 날씨 API 키는 코드에 쓰지 않고 환경변수로 받는다.
-WEATHER_API_KEY = os.environ.get("WEATHER_API_KEY", "")
+WEATHER_API_KEY = Wnit4ytshtEKwTleEPWL8JiUh50iGBiRunnaZXRw
 WEATHER_API_URL = "https://weather.example.com/v1/current"
 
 
