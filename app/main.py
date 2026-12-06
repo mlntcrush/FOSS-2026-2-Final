@@ -10,14 +10,29 @@ from fastapi import FastAPI
 
 app = FastAPI(title="FOSS-2026-2 Demo API")
 
-# 외부 API 키는 코드에 쓰지 않고 환경변수로 받는다.
-# (시연 1에서 일부러 이 줄 대신 하드코딩한 가짜 키를 넣어 gitleaks에 걸리게 한다)
+# 외부 날씨 API 키는 코드에 쓰지 않고 환경변수로 받는다.
 WEATHER_API_KEY = os.environ.get("WEATHER_API_KEY", "")
+WEATHER_API_URL = "https://weather.example.com/v1/current"
 
 
 @app.get("/")
 def hello():
     return {"message": "안녕하세요, FOSS 2026-2 보안 게이트 예제입니다."}
+
+
+@app.get("/weather")
+def weather(city: str = "Suwon"):
+    """날씨 API 호출: API 키를 Authorization 헤더에 실어 보낸다."""
+    try:
+        r = requests.get(
+            WEATHER_API_URL,
+            params={"city": city},
+            headers={"Authorization": f"Bearer {WEATHER_API_KEY}"},
+            timeout=5,
+        )
+        return {"city": city, "weather": r.json()}
+    except (requests.RequestException, ValueError):
+        return {"city": city, "weather": "unavailable"}
 
 
 @app.get("/status")
