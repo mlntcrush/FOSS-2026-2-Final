@@ -18,3 +18,7 @@ venv/
 # 스캔 산출물 (SBOM은 CI artifact로 보관)
 sbom*.json
 trivy-*.json
+
+# 녹화용 개인 메모 (저장소에 올리지 않음)
+docs/script.md
+docs/recording-guide.md
