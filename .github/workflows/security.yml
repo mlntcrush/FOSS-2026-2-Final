@@ -7,8 +7,19 @@ on:
   pull_request:
 
 jobs:
-  hello:
+  gitleaks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: echo "GitHub Actions가 동작합니다. 아직 보안 검사는 없습니다."
+        with:
+          fetch-depth: 0 # 커밋 기록 전체를 받아야 과거 커밋 속 키까지 검사할 수 있다
+
+      - name: Install gitleaks v8.30.1 (checksum verified)
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+
+      - name: Scan secrets in full git history
+        run: ./gitleaks git . --verbose --redact
